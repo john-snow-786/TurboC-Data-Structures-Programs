@@ -32,6 +32,7 @@ A collection of 20 C programs prepared for a college Turbo C / Turbo C++ environ
 | [PR18.c](TurboC_Programs/PR18.c) | Sorted Singly Linked List |
 | [PR19.c](TurboC_Programs/PR19.c) | Binary Search Tree Operations |
 | [PR20.c](TurboC_Programs/PR20.c) | Graph Traversal using BFS and DFS |
+| [all](TurboC_Programs/all) | All 20 programs combined in a single file |
 
 
 ## Explore by topic
