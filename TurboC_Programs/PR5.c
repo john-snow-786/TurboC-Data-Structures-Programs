@@ -1,4 +1,9 @@
 /* Program 5: Selection Sort - Turbo C compatible */
+/*
+   Purpose: Sort numbers in ascending order by selection sort.
+   Each pass selects the smallest value from the unsorted part and
+   places it at its correct position.
+*/
 #include<stdio.h>
 #include<conio.h>
 
@@ -41,6 +46,8 @@ void selection_sort(int k[], int n)
         min_index = pass;
 
         /* Step 4: Find the smallest value in the unsorted part. */
+        /* Process: Minimum search - scan the whole unsorted part
+           (pass+1 to n) to find where the smallest value is hiding. */
         for(i = pass + 1; i <= n; i++)
         {
             if(k[i] < k[min_index])

@@ -1,7 +1,14 @@
 /* Program 13: Linear Queue Operations - Turbo C compatible */
+/*
+   Purpose: Menu program for linear queue Insert and Delete.
+   A queue follows FIFO: First In, First Out. In a linear queue
+   space freed at the front is not reused.
+*/
 #include<stdio.h>
 #include<conio.h>
 #include<stdlib.h>
+
+void clear_input();
 
 #define MAX 5
 
@@ -16,7 +23,7 @@ void disp();
 
 void main()
 {
-    int choice;
+    int choice, scan_result;
     clrscr();
 
 menu:
@@ -25,7 +32,16 @@ menu:
     printf("\n2. Delete");
     printf("\n3. Exit");
     printf("\nEnter your choice: ");
-    scanf("%d", &choice);
+    scan_result = scanf("%d", &choice);
+    if(scan_result == EOF)
+        exit(0);
+    if(scan_result != 1)
+    {
+        /* Letter typed instead of number: clear it and show menu again. */
+        printf("\nWrong choice. Please enter a number.");
+        clear_input();
+        goto menu;
+    }
 
     switch(choice)
     {
@@ -85,6 +101,8 @@ void delet()
     printf("\n%d is deleted.\n", value);
 
     /* Step 6: Reset both pointers after deleting last element. */
+    /* Process: Last element deleted - front and rear meet, so both
+       are reset to 0 to mark the queue empty and reusable. */
     if(front == rear)
     {
         front = 0;
@@ -109,4 +127,16 @@ void disp()
     for(i = front; i <= rear; i++)
         printf("%d ", queue[i]);
     printf("\n");
+}
+
+/* Clear leftover characters (like a typed letter) from input.
+   Why: If scanf("%d") fails on a letter, that letter stays in the
+   input buffer and the menu would loop forever. Reading till end
+   of line removes it so the next choice can be typed normally.
+   This getchar loop works in Turbo C also. */
+void clear_input()
+{
+    int ch;
+    while((ch = getchar()) != '\n' && ch != EOF)
+        ;
 }

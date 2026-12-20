@@ -1,4 +1,8 @@
 /* Program 1: Linear Search - Turbo C compatible */
+/*
+   Purpose: Search a value in an array one by one (linear search).
+   The list need not be sorted; first matching position is reported.
+*/
 #include<stdio.h>
 #include<conio.h>
 
@@ -48,6 +52,8 @@ void l_search(int k[], int n, int x)
 
     /* Step 5: Check every element from first to last.
        Why: Linear search works sequentially and does not require sorting. */
+    /* Process: Sequential scan - compare x with k[1], k[2], ...
+       one after another until a match is found or list ends. */
     for(loc = 1; loc <= n; loc++)
     {
         if(k[loc] == x)
@@ -65,6 +71,10 @@ void l_search(int k[], int n, int x)
 }
 
 /* Program 2: Binary Search - Turbo C compatible */
+/*
+   Purpose: Search a value in a SORTED array by repeatedly checking
+   the middle element and discarding half of the list (binary search).
+*/
 #include<stdio.h>
 #include<conio.h>
 
@@ -125,6 +135,9 @@ void b_search(int k[], int n, int x)
        Why: This is the main idea of binary search. */
     while(low <= high)
     {
+        /* Process: Halving - if x is smaller than k[mid], search only
+           left half; if bigger, search only right half. Half the
+           remaining list is thrown away in every step. */
         mid = (low + high) / 2;
 
         if(x < k[mid])
@@ -142,8 +155,11 @@ void b_search(int k[], int n, int x)
     printf("Search is unsuccessful");
 }
 
-
 /* Program 3: Bubble Sort - Turbo C compatible */
+/*
+   Purpose: Sort numbers in ascending order by bubble sort.
+   In every pass the largest remaining value 'bubbles up' to the end.
+*/
 #include<stdio.h>
 #include<conio.h>
 
@@ -195,6 +211,9 @@ void bubble_sort(int k[], int n)
         exchs = 0;
 
         /* Step 6: Compare adjacent pairs and swap when out of order. */
+        /* Process: Bubbling - compare each neighbour pair; a bigger
+           value swaps right, so after this pass the biggest value
+           reaches position 'last' and need not be checked again. */
         for(i = 1; i <= last - 1; i++)
         {
             if(k[i] > k[i + 1])
@@ -215,8 +234,12 @@ void bubble_sort(int k[], int n)
     }
 }
 
-
 /* Program 4: Quick Sort (Partition Exchange Sort) - Turbo C compatible */
+/*
+   Purpose: Sort numbers in ascending order by quick sort.
+   A key (pivot) value partitions the list into smaller and larger parts,
+   then both parts are sorted recursively.
+*/
 #include<stdio.h>
 #include<conio.h>
 
@@ -269,6 +292,10 @@ void quick_sort(int k[], int lb, int ub)
         key = k[lb];
 
         /* Step 6: Partition around the key value. */
+        /* Process: Partitioning - i moves right over values smaller
+           than key, j moves left over values greater than key.
+           When both stop, those two values are on the wrong side,
+           so they are swapped. This continues until i and j cross. */
         while(flag == 1)
         {
             i = i + 1;
@@ -303,8 +330,12 @@ void quick_sort(int k[], int lb, int ub)
     }
 }
 
-
 /* Program 5: Selection Sort - Turbo C compatible */
+/*
+   Purpose: Sort numbers in ascending order by selection sort.
+   Each pass selects the smallest value from the unsorted part and
+   places it at its correct position.
+*/
 #include<stdio.h>
 #include<conio.h>
 
@@ -347,6 +378,8 @@ void selection_sort(int k[], int n)
         min_index = pass;
 
         /* Step 4: Find the smallest value in the unsorted part. */
+        /* Process: Minimum search - scan the whole unsorted part
+           (pass+1 to n) to find where the smallest value is hiding. */
         for(i = pass + 1; i <= n; i++)
         {
             if(k[i] < k[min_index])
@@ -368,8 +401,12 @@ void selection_sort(int k[], int n)
         printf("%d ", k[j]);
 }
 
-
 /* Program 6: Insertion Sort - Turbo C compatible */
+/*
+   Purpose: Sort numbers in ascending order by insertion sort,
+   like arranging playing cards: take one value and insert it at
+   its correct place in the already sorted part.
+*/
 #include<stdio.h>
 #include<conio.h>
 
@@ -422,6 +459,9 @@ void insertion_sort(int k[], int n)
 
         /* Step 6: Shift larger values one position to the right.
            Why: This creates the correct place for temp. */
+        /* Process: Shifting - bigger values slide one place right
+           to open an empty slot where temp belongs. Shifting is
+           used instead of swapping, so only one final write is needed. */
         while(j >= 1 && temp < k[j])
         {
             k[j + 1] = k[j];
@@ -434,6 +474,11 @@ void insertion_sort(int k[], int n)
 }
 
 /* Program 7: Shell Sort - Turbo C compatible */
+/*
+   Purpose: Sort numbers in ascending order by shell sort.
+   Values far apart (gap) are compared first, then the gap is reduced
+   until gap 1 gives the final sorted list.
+*/
 #include<stdio.h>
 #include<conio.h>
 
@@ -489,6 +534,9 @@ void shell_sort(int k[], int n)
         {
             swap = 0;
 
+            /* Process: Gap comparison - k[i] is compared with the
+               element 'gap' places ahead, so far-apart values move
+               near their correct region quickly. */
             for(i = 1; i <= n - gap; i++)
             {
                 if(k[i] > k[i + gap])
@@ -508,6 +556,11 @@ void shell_sort(int k[], int n)
 }
 
 /* Program 8: Merge Sort - Turbo C compatible */
+/*
+   Purpose: Sort numbers in ascending order by merge sort.
+   The list is divided into halves again and again, then the sorted
+   halves are merged back together.
+*/
 #include<stdio.h>
 #include<conio.h>
 
@@ -529,6 +582,10 @@ void merge(int low, int mid, int high)
 
     /* Step 4: Compare both sorted halves.
        Why: The smaller current value is copied first into temporary array. */
+    /* Process: Merging - l1 and l2 point into the two sorted halves.
+       Whichever pointed value is smaller is copied next into b[].
+       Because both halves are already sorted, the merged result
+       also comes out sorted. */
     while(l1 <= mid && l2 <= high)
     {
         if(a[l1] <= a[l2])
@@ -573,6 +630,9 @@ void mergesort(int low, int high)
     if(low < high)
     {
         mid = (low + high) / 2;
+        /* Process: Divide and conquer - sort left half, sort right
+           half, then merge. Recursion stops at single elements,
+           which are sorted by themselves. */
         mergesort(low, mid);
         mergesort(mid + 1, high);
         merge(low, mid, high);
@@ -611,6 +671,11 @@ void main()
 }
 
 /* Program 9: Radix Sort - Turbo C compatible */
+/*
+   Purpose: Sort non-negative numbers by radix sort.
+   Numbers are arranged digit by digit (units, tens, hundreds...)
+   using 10 buckets, one bucket for each digit 0 to 9.
+*/
 #include<stdio.h>
 #include<conio.h>
 
@@ -706,6 +771,9 @@ void radix_sort(int a[], int n)
         /* Step 8: Put each number into the bucket of current digit. */
         for(i = 0; i < n; i++)
         {
+            /* Process: Digit extraction - dividing by divisor (1, 10,
+               100...) brings the required digit to units place, and
+               % 10 picks that digit. It decides the bucket number. */
             r = (a[i] / divisor) % 10;
             bucket[r][bucket_count[r]] = a[i];
             bucket_count[r]++;
@@ -713,6 +781,9 @@ void radix_sort(int a[], int n)
 
         /* Step 9: Collect buckets back in order 0 to 9. */
         i = 0;
+        /* Process: Collecting - buckets are emptied in order 0..9
+           back into the array. Numbers keep their previous-pass
+           order inside a bucket, which makes radix sort correct. */
         for(k = 0; k < 10; k++)
         {
             for(j = 0; j < bucket_count[k]; j++)
@@ -732,9 +803,15 @@ void radix_sort(int a[], int n)
 }
 
 /* Program 10: Stack Operations - Turbo C compatible */
+/*
+   Purpose: Menu program for stack operations - Push, Pop, Peep
+   and Change. A stack follows LIFO: Last In, First Out.
+*/
 #include<stdio.h>
 #include<conio.h>
 #include<stdlib.h>
+
+void clear_input();
 
 #define MAX 5
 
@@ -750,7 +827,7 @@ void disp();
 
 void main()
 {
-    int choice;
+    int choice, scan_result;
     clrscr();
 
 menu:
@@ -761,7 +838,16 @@ menu:
     printf("\n4. Change");
     printf("\n5. Exit");
     printf("\nEnter your choice: ");
-    scanf("%d", &choice);
+    scan_result = scanf("%d", &choice);
+    if(scan_result == EOF)
+        exit(0);
+    if(scan_result != 1)
+    {
+        /* Letter typed instead of number: clear it and show menu again. */
+        printf("\nWrong choice. Please enter a number.");
+        clear_input();
+        goto menu;
+    }
 
     switch(choice)
     {
@@ -841,6 +927,8 @@ void peep()
         return;
     }
 
+    /* Process: Position from top is converted to array index:
+       position 1 means stack[top], position 2 means stack[top-1]. */
     index = top - pos + 1;
     printf("Element at position %d from top is %d\n", pos, stack[index]);
 }
@@ -883,7 +971,23 @@ void disp()
     printf("\n");
 }
 
+/* Clear leftover characters (like a typed letter) from input.
+   Why: If scanf("%d") fails on a letter, that letter stays in the
+   input buffer and the menu would loop forever. Reading till end
+   of line removes it so the next choice can be typed normally.
+   This getchar loop works in Turbo C also. */
+void clear_input()
+{
+    int ch;
+    while((ch = getchar()) != '\n' && ch != EOF)
+        ;
+}
+
 /* Program 11: Infix to Postfix Conversion - Turbo C compatible */
+/*
+   Purpose: Convert an infix expression like (a+b)*(c-d) into
+   postfix form ab+cd-* using a stack for operators and brackets.
+*/
 #include<stdio.h>
 #include<conio.h>
 #include<ctype.h>
@@ -906,7 +1010,9 @@ void main()
     /* Step 1: Read infix expression without spaces.
        Why: The converter scans one symbol at a time. */
     printf("Enter infix expression: ");
-    scanf("%s", infix);
+    /* Width 49 is given so scanf cannot write beyond the
+       infix[MAX] array (MAX is 50, last place is for '\0'). */
+    scanf("%49s", infix);
 
     j = 0;
 
@@ -948,6 +1054,10 @@ void main()
            Why: Higher-precedence operators must appear earlier in postfix. */
         else if(ch == '+' || ch == '-' || ch == '*' || ch == '/' || ch == '$')
         {
+            /* Process: Precedence handling - before pushing the new
+               operator, pop every stacked operator of higher (or equal,
+               except right-associative $) priority to postfix, because
+               those operators must be applied first. */
             while(top >= 0 && stack[top] != '(' &&
                  (priority(stack[top]) > priority(ch) ||
                  (priority(stack[top]) == priority(ch) && ch != '$')))
@@ -1015,6 +1125,10 @@ int priority(char ch)
 }
 
 /* Program 12: Postfix Expression Evaluation - Turbo C compatible */
+/*
+   Purpose: Evaluate (find the answer of) a postfix expression
+   like 23+5* using a stack. Operands are single digits 0 to 9.
+*/
 #include<stdio.h>
 #include<conio.h>
 #include<math.h>
@@ -1037,7 +1151,9 @@ void main()
     /* Step 1: Read postfix expression without spaces.
        Why: This version evaluates single-digit operands like 23+ or 82/. */
     printf("Enter postfix expression: ");
-    scanf("%s", postfix);
+    /* Width 49 is given so scanf cannot write beyond the
+       postfix[MAX] array (MAX is 50, last place is for '\0'). */
+    scanf("%49s", postfix);
 
     /* Step 2: Scan every symbol in postfix expression. */
     for(i = 0; postfix[i] != '\0'; i++)
@@ -1058,6 +1174,9 @@ void main()
                 return;
             }
 
+            /* Process: Operand order - first popped value 'a' is the
+               RIGHT operand and second popped 'b' is the LEFT operand,
+               so subtraction/division must be calculated as b-a, b/a. */
             a = pop();
             b = pop();
 
@@ -1119,9 +1238,16 @@ int pop()
 }
 
 /* Program 13: Linear Queue Operations - Turbo C compatible */
+/*
+   Purpose: Menu program for linear queue Insert and Delete.
+   A queue follows FIFO: First In, First Out. In a linear queue
+   space freed at the front is not reused.
+*/
 #include<stdio.h>
 #include<conio.h>
 #include<stdlib.h>
+
+void clear_input();
 
 #define MAX 5
 
@@ -1136,7 +1262,7 @@ void disp();
 
 void main()
 {
-    int choice;
+    int choice, scan_result;
     clrscr();
 
 menu:
@@ -1145,7 +1271,16 @@ menu:
     printf("\n2. Delete");
     printf("\n3. Exit");
     printf("\nEnter your choice: ");
-    scanf("%d", &choice);
+    scan_result = scanf("%d", &choice);
+    if(scan_result == EOF)
+        exit(0);
+    if(scan_result != 1)
+    {
+        /* Letter typed instead of number: clear it and show menu again. */
+        printf("\nWrong choice. Please enter a number.");
+        clear_input();
+        goto menu;
+    }
 
     switch(choice)
     {
@@ -1205,6 +1340,8 @@ void delet()
     printf("\n%d is deleted.\n", value);
 
     /* Step 6: Reset both pointers after deleting last element. */
+    /* Process: Last element deleted - front and rear meet, so both
+       are reset to 0 to mark the queue empty and reusable. */
     if(front == rear)
     {
         front = 0;
@@ -1231,10 +1368,30 @@ void disp()
     printf("\n");
 }
 
+/* Clear leftover characters (like a typed letter) from input.
+   Why: If scanf("%d") fails on a letter, that letter stays in the
+   input buffer and the menu would loop forever. Reading till end
+   of line removes it so the next choice can be typed normally.
+   This getchar loop works in Turbo C also. */
+void clear_input()
+{
+    int ch;
+    while((ch = getchar()) != '\n' && ch != EOF)
+        ;
+}
+
 /* Program 14: Double Ended Queue (Deque) - Turbo C compatible */
+/*
+   Purpose: Menu program for a double ended queue (deque).
+   Insertion and deletion are allowed from BOTH left and right ends.
+   This version is circular, so free space is reused.
+*/
 #include<stdio.h>
 #include<conio.h>
 #include<stdlib.h>
+
+void clear_input();
+int deque_full();
 
 #define MAX 5
 
@@ -1251,7 +1408,7 @@ void disp();
 
 void main()
 {
-    int choice;
+    int choice, scan_result;
     clrscr();
 
 menu:
@@ -1262,7 +1419,16 @@ menu:
     printf("\n4. Left Delete");
     printf("\n5. Exit");
     printf("\nEnter your choice: ");
-    scanf("%d", &choice);
+    scan_result = scanf("%d", &choice);
+    if(scan_result == EOF)
+        exit(0);
+    if(scan_result != 1)
+    {
+        /* Letter typed instead of number: clear it and show menu again. */
+        printf("\nWrong choice. Please enter a number.");
+        clear_input();
+        goto menu;
+    }
 
     switch(choice)
     {
@@ -1290,47 +1456,65 @@ menu:
     }
 }
 
+/* Deque is full when rear is just behind front in the circle. */
+int deque_full()
+{
+    return (front == 1 && rear == MAX) || (front == rear + 1);
+}
+
 void r_insert()
 {
     int value;
 
-    /* Step 2: Right insertion needs free space after rear. */
-    if(rear >= MAX)
+    /* Step 2: Right insertion is possible unless deque is truly full.
+       Process: rear moves one step right, wrapping from MAX back
+       to 1, so free space on the left side is reused. */
+    if(deque_full())
     {
-        printf("\nDeque overflow at right side.\n");
+        printf("\nDeque overflow. Deque is full.\n");
         return;
     }
 
     printf("Enter value to insert at right: ");
     scanf("%d", &value);
 
-    rear++;
-    d_queue[rear] = value;
-
     if(front == 0)
+    {
         front = 1;
+        rear = 1;
+    }
+    else if(rear == MAX)
+        rear = 1;
+    else
+        rear++;
+
+    d_queue[rear] = value;
 }
 
 void l_insert()
 {
     int value;
 
-    /* Step 3: Left insertion needs free position before front. */
-    if(front == 1)
+    /* Step 3: Left insertion is possible unless deque is truly full.
+       Process: front moves one step left, wrapping from 1 back
+       to MAX. First element starts at position 1, so inserting
+       from the other side afterwards always works until full. */
+    if(deque_full())
     {
-        printf("\nDeque overflow at left side.\n");
+        printf("\nDeque overflow. Deque is full.\n");
         return;
     }
 
     printf("Enter value to insert at left: ");
     scanf("%d", &value);
 
-    /* Step 4: If empty, start from last slot so left insertion is valid. */
     if(front == 0)
     {
-        front = MAX;
-        rear = MAX;
+        front = 1;
+        rear = 1;
     }
+    else if(front == 1)
+        front = MAX;
     else
         front--;
 
@@ -1352,11 +1536,15 @@ void l_delet()
     d_queue[front] = 0;
     printf("\n%d deleted from left.\n", value);
 
+    /* Process: front moves right with wrap-around; deleting the
+       last element resets both pointers to empty state. */
     if(front == rear)
     {
         front = 0;
         rear = 0;
     }
+    else if(front == MAX)
+        front = 1;
     else
         front++;
 }
@@ -1376,11 +1564,14 @@ void r_delet()
     d_queue[rear] = 0;
     printf("\n%d deleted from right.\n", value);
 
+    /* Process: rear moves left with wrap-around from 1 to MAX. */
     if(front == rear)
     {
         front = 0;
         rear = 0;
     }
+    else if(rear == 1)
+        rear = MAX;
     else
         rear--;
 }
@@ -1389,7 +1580,8 @@ void disp()
 {
     int i;
 
-    /* Step 7: Display the logical deque from front to rear. */
+    /* Step 7: Display from front to rear following wrap-around,
+       because elements may continue from MAX back to position 1. */
     if(front == 0)
     {
         printf("Deque is empty.\n");
@@ -1397,15 +1589,43 @@ void disp()
     }
 
     printf("Deque contains: ");
-    for(i = front; i <= rear; i++)
+    i = front;
+    while(1)
+    {
         printf("%d ", d_queue[i]);
+        if(i == rear)
+            break;
+        if(i == MAX)
+            i = 1;
+        else
+            i++;
+    }
     printf("\n");
 }
 
+/* Clear leftover characters (like a typed letter) from input.
+   Why: If scanf("%d") fails on a letter, that letter stays in the
+   input buffer and the menu would loop forever. Reading till end
+   of line removes it so the next choice can be typed normally.
+   This getchar loop works in Turbo C also. */
+void clear_input()
+{
+    int ch;
+    while((ch = getchar()) != '\n' && ch != EOF)
+        ;
+}
+
 /* Program 15: Circular Queue Operations - Turbo C compatible */
+/*
+   Purpose: Menu program for circular queue Insert and Delete.
+   When rear reaches the last position it wraps back to position 1
+   if that space is free, so no space is wasted.
+*/
 #include<stdio.h>
 #include<conio.h>
 #include<stdlib.h>
+
+void clear_input();
 
 #define MAX 5
 
@@ -1420,7 +1640,7 @@ void disp();
 
 void main()
 {
-    int choice;
+    int choice, scan_result;
     clrscr();
 
 menu:
@@ -1429,7 +1649,16 @@ menu:
     printf("\n2. Delete");
     printf("\n3. Exit");
     printf("\nEnter your choice: ");
-    scanf("%d", &choice);
+    scan_result = scanf("%d", &choice);
+    if(scan_result == EOF)
+        exit(0);
+    if(scan_result != 1)
+    {
+        /* Letter typed instead of number: clear it and show menu again. */
+        printf("\nWrong choice. Please enter a number.");
+        clear_input();
+        goto menu;
+    }
 
     switch(choice)
     {
@@ -1455,6 +1684,9 @@ void insert()
 
     /* Step 2: Check circular overflow condition.
        Why: Queue is full when front is immediately after rear. */
+    /* Process: Circular full check - queue is full when rear is
+       just behind front in the circle, i.e. front == rear+1,
+       or front is 1 and rear has reached MAX. */
     if((front == 1 && rear == MAX) || (front == rear + 1))
     {
         printf("\nCircular queue overflow.\n");
@@ -1531,10 +1763,29 @@ void disp()
     printf("\n");
 }
 
+/* Clear leftover characters (like a typed letter) from input.
+   Why: If scanf("%d") fails on a letter, that letter stays in the
+   input buffer and the menu would loop forever. Reading till end
+   of line removes it so the next choice can be typed normally.
+   This getchar loop works in Turbo C also. */
+void clear_input()
+{
+    int ch;
+    while((ch = getchar()) != '\n' && ch != EOF)
+        ;
+}
+
 /* Program 16: Singly Linked List Operations - Turbo C compatible */
+/*
+   Purpose: Menu program for singly linked list operations -
+   create, insert (first/last/desired position) and delete
+   (first/last/desired position). Each node points to the next node.
+*/
 #include<stdio.h>
 #include<conio.h>
 #include<stdlib.h>
+
+void clear_input();
 
 struct linklist
 {
@@ -1555,7 +1806,7 @@ void m_delet();
 
 void main()
 {
-    int n;
+    int n, scan_result;
     clrscr();
 
     /* Step 1: Create the first node.
@@ -1583,7 +1834,16 @@ menu:
     printf("\n6. Delete desired position");
     printf("\n7. Exit");
     printf("\nEnter your choice: ");
-    scanf("%d", &n);
+    scan_result = scanf("%d", &n);
+    if(scan_result == EOF)
+        exit(0);
+    if(scan_result != 1)
+    {
+        /* Letter typed instead of number: clear it and show menu again. */
+        printf("\nWrong choice. Please enter a number.");
+        clear_input();
+        goto menu;
+    }
 
     switch(n)
     {
@@ -1687,6 +1947,9 @@ void f_insert()
     printf("Enter data: ");
     scanf("%d", &new1->info);
 
+    /* Process: Pointer update for first insertion - new node first
+       points to the old first node, only then start is moved to
+       the new node. Reverse order would lose the whole list. */
     new1->next = start;
     start = new1;
 }
@@ -1772,6 +2035,9 @@ void m_insert()
         return;
     }
 
+    /* Process: Middle insertion pointer update - new node is first
+       linked to the following node (ptr), then previous node is
+       linked to new node, so no part of the list is lost. */
     new1->next = ptr;
     prev->next = new1;
 }
@@ -1874,15 +2140,36 @@ void m_delet()
         return;
     }
 
+    /* Process: Middle deletion - previous node jumps over the
+       deleted node and points directly to its next node. */
     prev->next = ptr->next;
     printf("\nDeleted node is %d\n", ptr->info);
     free(ptr);
 }
 
+/* Clear leftover characters (like a typed letter) from input.
+   Why: If scanf("%d") fails on a letter, that letter stays in the
+   input buffer and the menu would loop forever. Reading till end
+   of line removes it so the next choice can be typed normally.
+   This getchar loop works in Turbo C also. */
+void clear_input()
+{
+    int ch;
+    while((ch = getchar()) != '\n' && ch != EOF)
+        ;
+}
+
 /* Program 17: Doubly Linked List Operations - Turbo C compatible */
+/*
+   Purpose: Menu program for doubly linked list operations.
+   Each node points to BOTH previous and next node, so the list
+   can be traversed forward and backward.
+*/
 #include<stdio.h>
 #include<conio.h>
 #include<stdlib.h>
+
+void clear_input();
 
 struct dlist
 {
@@ -1905,7 +2192,7 @@ void mdelete();
 
 void main()
 {
-    int n;
+    int n, scan_result;
     clrscr();
 
     /* Step 1: Allocate first node.
@@ -1936,7 +2223,16 @@ menu:
     printf("\n6. Delete desired position");
     printf("\n7. Exit");
     printf("\nEnter your choice: ");
-    scanf("%d", &n);
+    scan_result = scanf("%d", &n);
+    if(scan_result == EOF)
+        exit(0);
+    if(scan_result != 1)
+    {
+        /* Letter typed instead of number: clear it and show menu again. */
+        printf("\nWrong choice. Please enter a number.");
+        clear_input();
+        goto menu;
+    }
 
     switch(n)
     {
@@ -2149,6 +2445,9 @@ void deinsert()
     scanf("%d", &new1->info);
 
     /* Step 10: Connect new node in both directions. */
+    /* Process: Four-link update for middle insertion - new node
+       links forward to ptr and back to ptr's previous node;
+       then both neighbours are linked back to the new node. */
     new1->next = ptr;
     new1->prev = ptr->prev;
     ptr->prev->next = new1;
@@ -2255,10 +2554,29 @@ void mdelete()
     free(ptr);
 }
 
+/* Clear leftover characters (like a typed letter) from input.
+   Why: If scanf("%d") fails on a letter, that letter stays in the
+   input buffer and the menu would loop forever. Reading till end
+   of line removes it so the next choice can be typed normally.
+   This getchar loop works in Turbo C also. */
+void clear_input()
+{
+    int ch;
+    while((ch = getchar()) != '\n' && ch != EOF)
+        ;
+}
+
 /* Program 18: Sorted Singly Linked List - Turbo C compatible */
+/*
+   Purpose: Insert items into a singly linked list always in
+   sorted (ascending) order, so the list stays sorted after
+   every insertion without a separate sorting step.
+*/
 #include<stdio.h>
 #include<conio.h>
 #include<stdlib.h>
+
+void clear_input();
 
 struct list
 {
@@ -2273,7 +2591,7 @@ void display(struct list *);
 
 void main()
 {
-    int choice;
+    int choice, scan_result;
     clrscr();
     start = NULL;
 
@@ -2283,7 +2601,16 @@ menu:
     printf("\n1. Insert item in sorted order");
     printf("\n2. Exit");
     printf("\nEnter your choice: ");
-    scanf("%d", &choice);
+    scan_result = scanf("%d", &choice);
+    if(scan_result == EOF)
+        exit(0);
+    if(scan_result != 1)
+    {
+        /* Letter typed instead of number: clear it and show menu again. */
+        printf("\nWrong choice. Please enter a number.");
+        clear_input();
+        goto menu;
+    }
 
     switch(choice)
     {
@@ -2336,6 +2663,9 @@ void sorted()
     save = start;
     ptr = start->next;
 
+    /* Process: Sorted position search - save trails one node behind
+       ptr. The first node bigger than item marks the insertion
+       point; new node is linked between save and ptr. */
     while(ptr != NULL)
     {
         if(item < ptr->info)
@@ -2365,10 +2695,30 @@ void display(struct list *p)
     }
 }
 
+/* Clear leftover characters (like a typed letter) from input.
+   Why: If scanf("%d") fails on a letter, that letter stays in the
+   input buffer and the menu would loop forever. Reading till end
+   of line removes it so the next choice can be typed normally.
+   This getchar loop works in Turbo C also. */
+void clear_input()
+{
+    int ch;
+    while((ch = getchar()) != '\n' && ch != EOF)
+        ;
+}
+
 /* Program 19: Binary Search Tree Operations - Turbo C compatible */
+/*
+   Purpose: Menu program for binary search tree (BST) operations -
+   create, preorder/postorder/inorder traversal, insert and delete.
+   In a BST, left subtree values are smaller and right subtree
+   values are greater than the root. Duplicate values are rejected.
+*/
 #include<stdio.h>
 #include<conio.h>
 #include<stdlib.h>
+
+void clear_input();
 
 struct node
 {
@@ -2395,13 +2745,14 @@ void caseb(struct node *, struct node *);
 
 void main()
 {
-    int info, choice;
+    int info, choice, scan_result;
     char ch;
     clrscr();
     t = NULL;
 
     /* Step 1: Create the initial BST.
-       Why: Each value is placed left if smaller and right otherwise. */
+       Why: Smaller values go left, greater values go right,
+       and duplicate values are rejected. */
     printf("Create the binary search tree.\n");
     do
     {
@@ -2427,7 +2778,16 @@ menu:
     printf("\n5. Delete");
     printf("\n6. Exit");
     printf("\nEnter your choice: ");
-    scanf("%d", &choice);
+    scan_result = scanf("%d", &choice);
+    if(scan_result == EOF)
+        exit(0);
+    if(scan_result != 1)
+    {
+        /* Letter typed instead of number: clear it and show menu again. */
+        printf("\nWrong choice. Please enter a number.");
+        clear_input();
+        goto menu;
+    }
 
     switch(choice)
     {
@@ -2479,8 +2839,12 @@ struct node *create(int info, struct node *nod)
         return nod;
     }
 
-    /* Step 4: Recursively choose left or right subtree. */
-    if(info < nod->info)
+    /* Step 4: Recursively choose left or right subtree.
+       Duplicate values are rejected here also, same as menu Insert,
+       so the tree never contains the same value twice. */
+    if(info == nod->info)
+        printf("Item is already in the tree.\n");
+    else if(info < nod->info)
         nod->lptr = create(info, nod->lptr);
     else
         nod->rptr = create(info, nod->rptr);
@@ -2528,6 +2892,9 @@ void display(int level, struct node *p)
 
     if(p != NULL)
     {
+        /* Process: Sideways tree display - right subtree is printed
+           first (top), then root with indentation by level, then
+           left subtree, so the tree appears rotated 90 degrees. */
         display(level + 1, p->rptr);
 
         for(i = 1; i < level; i++)
@@ -2635,6 +3002,10 @@ void caseb(struct node *node_to_delete, struct node *parent)
     parsuc = node_to_delete;
     suc = node_to_delete->rptr;
 
+    /* Process: Finding inorder successor - go to right child, then
+       keep moving left. The leftmost node there is the smallest
+       value bigger than the deleted node, so BST order is kept
+       when it replaces the deleted node. */
     while(suc->lptr != NULL)
     {
         parsuc = suc;
@@ -2685,10 +3056,30 @@ void delet()
     printf("Item deleted successfully.\n");
 }
 
+/* Clear leftover characters (like a typed letter) from input.
+   Why: If scanf("%d") fails on a letter, that letter stays in the
+   input buffer and the menu would loop forever. Reading till end
+   of line removes it so the next choice can be typed normally.
+   This getchar loop works in Turbo C also. */
+void clear_input()
+{
+    int ch;
+    while((ch = getchar()) != '\n' && ch != EOF)
+        ;
+}
+
 /* Program 20: Graph Traversal using BFS and DFS - Turbo C compatible */
+/*
+   Purpose: Traverse a graph using BFS (Breadth First Search,
+   level by level using a queue) and DFS (Depth First Search,
+   deep path first using recursion). Graph is stored as an
+   adjacency matrix.
+*/
 #include<stdio.h>
 #include<conio.h>
 #include<stdlib.h>
+
+void clear_input();
 
 #define MAX 10
 
@@ -2735,6 +3126,10 @@ void BFS(int start, int n)
         current = queue[front];
         printf("%d ", current);
 
+        /* Process: BFS neighbour scan - every unvisited neighbour of
+           the current vertex is marked visited AT ONCE and queued.
+           Marking early prevents the same vertex entering queue twice.
+           Queue order gives level-by-level traversal. */
         for(i = 1; i <= n; i++)
         {
             if(adj[current][i] == 1 && visited[i] == 0)
@@ -2757,6 +3152,9 @@ void dfsdetail(int v, int n)
     printf("%d ", v);
 
     /* Step 11: Recursively visit each unvisited adjacent vertex. */
+    /* Process: DFS recursion - go deep into the first unvisited
+       neighbour immediately; when a vertex has no unvisited
+       neighbour, recursion backtracks to try the next branch. */
     for(i = 1; i <= n; i++)
     {
         if(adj[v][i] == 1 && visited[i] == 0)
@@ -2779,7 +3177,7 @@ void DFS(int start, int n)
 
 void main()
 {
-    int n, e, u, v, choice, start;
+    int n, e, u, v, choice, start, scan_result;
     int i, j;
     clrscr();
 
@@ -2833,7 +3231,17 @@ void main()
         printf("\n2. DFS");
         printf("\n3. Exit");
         printf("\nEnter your choice: ");
-        scanf("%d", &choice);
+        scan_result = scanf("%d", &choice);
+        if(scan_result == EOF)
+            break;
+        if(scan_result != 1)
+        {
+            /* Letter typed instead of number: clear it and ask again. */
+            printf("\nWrong choice. Please enter a number.\n");
+            clear_input();
+            choice = 0;
+            continue;
+        }
 
         if(choice == 1 || choice == 2)
         {
@@ -2857,4 +3265,16 @@ void main()
     while(choice != 3);
 
     getch();
+}
+
+/* Clear leftover characters (like a typed letter) from input.
+   Why: If scanf("%d") fails on a letter, that letter stays in the
+   input buffer and the menu would loop forever. Reading till end
+   of line removes it so the next choice can be typed normally.
+   This getchar loop works in Turbo C also. */
+void clear_input()
+{
+    int ch;
+    while((ch = getchar()) != '\n' && ch != EOF)
+        ;
 }

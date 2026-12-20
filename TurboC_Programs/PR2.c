@@ -1,4 +1,8 @@
 /* Program 2: Binary Search - Turbo C compatible */
+/*
+   Purpose: Search a value in a SORTED array by repeatedly checking
+   the middle element and discarding half of the list (binary search).
+*/
 #include<stdio.h>
 #include<conio.h>
 
@@ -59,6 +63,9 @@ void b_search(int k[], int n, int x)
        Why: This is the main idea of binary search. */
     while(low <= high)
     {
+        /* Process: Halving - if x is smaller than k[mid], search only
+           left half; if bigger, search only right half. Half the
+           remaining list is thrown away in every step. */
         mid = (low + high) / 2;
 
         if(x < k[mid])

@@ -1,7 +1,15 @@
 /* Program 19: Binary Search Tree Operations - Turbo C compatible */
+/*
+   Purpose: Menu program for binary search tree (BST) operations -
+   create, preorder/postorder/inorder traversal, insert and delete.
+   In a BST, left subtree values are smaller and right subtree
+   values are greater than the root. Duplicate values are rejected.
+*/
 #include<stdio.h>
 #include<conio.h>
 #include<stdlib.h>
+
+void clear_input();
 
 struct node
 {
@@ -28,13 +36,14 @@ void caseb(struct node *, struct node *);
 
 void main()
 {
-    int info, choice;
+    int info, choice, scan_result;
     char ch;
     clrscr();
     t = NULL;
 
     /* Step 1: Create the initial BST.
-       Why: Each value is placed left if smaller and right otherwise. */
+       Why: Smaller values go left, greater values go right,
+       and duplicate values are rejected. */
     printf("Create the binary search tree.\n");
     do
     {
@@ -60,7 +69,16 @@ menu:
     printf("\n5. Delete");
     printf("\n6. Exit");
     printf("\nEnter your choice: ");
-    scanf("%d", &choice);
+    scan_result = scanf("%d", &choice);
+    if(scan_result == EOF)
+        exit(0);
+    if(scan_result != 1)
+    {
+        /* Letter typed instead of number: clear it and show menu again. */
+        printf("\nWrong choice. Please enter a number.");
+        clear_input();
+        goto menu;
+    }
 
     switch(choice)
     {
@@ -112,8 +130,12 @@ struct node *create(int info, struct node *nod)
         return nod;
     }
 
-    /* Step 4: Recursively choose left or right subtree. */
-    if(info < nod->info)
+    /* Step 4: Recursively choose left or right subtree.
+       Duplicate values are rejected here also, same as menu Insert,
+       so the tree never contains the same value twice. */
+    if(info == nod->info)
+        printf("Item is already in the tree.\n");
+    else if(info < nod->info)
         nod->lptr = create(info, nod->lptr);
     else
         nod->rptr = create(info, nod->rptr);
@@ -161,6 +183,9 @@ void display(int level, struct node *p)
 
     if(p != NULL)
     {
+        /* Process: Sideways tree display - right subtree is printed
+           first (top), then root with indentation by level, then
+           left subtree, so the tree appears rotated 90 degrees. */
         display(level + 1, p->rptr);
 
         for(i = 1; i < level; i++)
@@ -268,6 +293,10 @@ void caseb(struct node *node_to_delete, struct node *parent)
     parsuc = node_to_delete;
     suc = node_to_delete->rptr;
 
+    /* Process: Finding inorder successor - go to right child, then
+       keep moving left. The leftmost node there is the smallest
+       value bigger than the deleted node, so BST order is kept
+       when it replaces the deleted node. */
     while(suc->lptr != NULL)
     {
         parsuc = suc;
@@ -316,4 +345,16 @@ void delet()
         casea(loc, par);
 
     printf("Item deleted successfully.\n");
+}
+
+/* Clear leftover characters (like a typed letter) from input.
+   Why: If scanf("%d") fails on a letter, that letter stays in the
+   input buffer and the menu would loop forever. Reading till end
+   of line removes it so the next choice can be typed normally.
+   This getchar loop works in Turbo C also. */
+void clear_input()
+{
+    int ch;
+    while((ch = getchar()) != '\n' && ch != EOF)
+        ;
 }

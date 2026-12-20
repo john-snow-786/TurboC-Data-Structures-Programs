@@ -1,4 +1,9 @@
 /* Program 7: Shell Sort - Turbo C compatible */
+/*
+   Purpose: Sort numbers in ascending order by shell sort.
+   Values far apart (gap) are compared first, then the gap is reduced
+   until gap 1 gives the final sorted list.
+*/
 #include<stdio.h>
 #include<conio.h>
 
@@ -54,6 +59,9 @@ void shell_sort(int k[], int n)
         {
             swap = 0;
 
+            /* Process: Gap comparison - k[i] is compared with the
+               element 'gap' places ahead, so far-apart values move
+               near their correct region quickly. */
             for(i = 1; i <= n - gap; i++)
             {
                 if(k[i] > k[i + gap])

@@ -1,4 +1,8 @@
 /* Program 3: Bubble Sort - Turbo C compatible */
+/*
+   Purpose: Sort numbers in ascending order by bubble sort.
+   In every pass the largest remaining value 'bubbles up' to the end.
+*/
 #include<stdio.h>
 #include<conio.h>
 
@@ -50,6 +54,9 @@ void bubble_sort(int k[], int n)
         exchs = 0;
 
         /* Step 6: Compare adjacent pairs and swap when out of order. */
+        /* Process: Bubbling - compare each neighbour pair; a bigger
+           value swaps right, so after this pass the biggest value
+           reaches position 'last' and need not be checked again. */
         for(i = 1; i <= last - 1; i++)
         {
             if(k[i] > k[i + 1])

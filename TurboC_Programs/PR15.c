@@ -1,7 +1,14 @@
 /* Program 15: Circular Queue Operations - Turbo C compatible */
+/*
+   Purpose: Menu program for circular queue Insert and Delete.
+   When rear reaches the last position it wraps back to position 1
+   if that space is free, so no space is wasted.
+*/
 #include<stdio.h>
 #include<conio.h>
 #include<stdlib.h>
+
+void clear_input();
 
 #define MAX 5
 
@@ -16,7 +23,7 @@ void disp();
 
 void main()
 {
-    int choice;
+    int choice, scan_result;
     clrscr();
 
 menu:
@@ -25,7 +32,16 @@ menu:
     printf("\n2. Delete");
     printf("\n3. Exit");
     printf("\nEnter your choice: ");
-    scanf("%d", &choice);
+    scan_result = scanf("%d", &choice);
+    if(scan_result == EOF)
+        exit(0);
+    if(scan_result != 1)
+    {
+        /* Letter typed instead of number: clear it and show menu again. */
+        printf("\nWrong choice. Please enter a number.");
+        clear_input();
+        goto menu;
+    }
 
     switch(choice)
     {
@@ -51,6 +67,9 @@ void insert()
 
     /* Step 2: Check circular overflow condition.
        Why: Queue is full when front is immediately after rear. */
+    /* Process: Circular full check - queue is full when rear is
+       just behind front in the circle, i.e. front == rear+1,
+       or front is 1 and rear has reached MAX. */
     if((front == 1 && rear == MAX) || (front == rear + 1))
     {
         printf("\nCircular queue overflow.\n");
@@ -125,4 +144,16 @@ void disp()
             i++;
     }
     printf("\n");
+}
+
+/* Clear leftover characters (like a typed letter) from input.
+   Why: If scanf("%d") fails on a letter, that letter stays in the
+   input buffer and the menu would loop forever. Reading till end
+   of line removes it so the next choice can be typed normally.
+   This getchar loop works in Turbo C also. */
+void clear_input()
+{
+    int ch;
+    while((ch = getchar()) != '\n' && ch != EOF)
+        ;
 }

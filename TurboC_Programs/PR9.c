@@ -1,4 +1,9 @@
 /* Program 9: Radix Sort - Turbo C compatible */
+/*
+   Purpose: Sort non-negative numbers by radix sort.
+   Numbers are arranged digit by digit (units, tens, hundreds...)
+   using 10 buckets, one bucket for each digit 0 to 9.
+*/
 #include<stdio.h>
 #include<conio.h>
 
@@ -94,6 +99,9 @@ void radix_sort(int a[], int n)
         /* Step 8: Put each number into the bucket of current digit. */
         for(i = 0; i < n; i++)
         {
+            /* Process: Digit extraction - dividing by divisor (1, 10,
+               100...) brings the required digit to units place, and
+               % 10 picks that digit. It decides the bucket number. */
             r = (a[i] / divisor) % 10;
             bucket[r][bucket_count[r]] = a[i];
             bucket_count[r]++;
@@ -101,6 +109,9 @@ void radix_sort(int a[], int n)
 
         /* Step 9: Collect buckets back in order 0 to 9. */
         i = 0;
+        /* Process: Collecting - buckets are emptied in order 0..9
+           back into the array. Numbers keep their previous-pass
+           order inside a bucket, which makes radix sort correct. */
         for(k = 0; k < 10; k++)
         {
             for(j = 0; j < bucket_count[k]; j++)

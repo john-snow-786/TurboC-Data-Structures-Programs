@@ -1,4 +1,8 @@
 /* Program 11: Infix to Postfix Conversion - Turbo C compatible */
+/*
+   Purpose: Convert an infix expression like (a+b)*(c-d) into
+   postfix form ab+cd-* using a stack for operators and brackets.
+*/
 #include<stdio.h>
 #include<conio.h>
 #include<ctype.h>
@@ -21,7 +25,9 @@ void main()
     /* Step 1: Read infix expression without spaces.
        Why: The converter scans one symbol at a time. */
     printf("Enter infix expression: ");
-    scanf("%s", infix);
+    /* Width 49 is given so scanf cannot write beyond the
+       infix[MAX] array (MAX is 50, last place is for '\0'). */
+    scanf("%49s", infix);
 
     j = 0;
 
@@ -63,6 +69,10 @@ void main()
            Why: Higher-precedence operators must appear earlier in postfix. */
         else if(ch == '+' || ch == '-' || ch == '*' || ch == '/' || ch == '$')
         {
+            /* Process: Precedence handling - before pushing the new
+               operator, pop every stacked operator of higher (or equal,
+               except right-associative $) priority to postfix, because
+               those operators must be applied first. */
             while(top >= 0 && stack[top] != '(' &&
                  (priority(stack[top]) > priority(ch) ||
                  (priority(stack[top]) == priority(ch) && ch != '$')))

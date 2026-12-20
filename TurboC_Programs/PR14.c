@@ -1,7 +1,15 @@
 /* Program 14: Double Ended Queue (Deque) - Turbo C compatible */
+/*
+   Purpose: Menu program for a double ended queue (deque).
+   Insertion and deletion are allowed from BOTH left and right ends.
+   This version is circular, so free space is reused.
+*/
 #include<stdio.h>
 #include<conio.h>
 #include<stdlib.h>
+
+void clear_input();
+int deque_full();
 
 #define MAX 5
 
@@ -18,7 +26,7 @@ void disp();
 
 void main()
 {
-    int choice;
+    int choice, scan_result;
     clrscr();
 
 menu:
@@ -29,7 +37,16 @@ menu:
     printf("\n4. Left Delete");
     printf("\n5. Exit");
     printf("\nEnter your choice: ");
-    scanf("%d", &choice);
+    scan_result = scanf("%d", &choice);
+    if(scan_result == EOF)
+        exit(0);
+    if(scan_result != 1)
+    {
+        /* Letter typed instead of number: clear it and show menu again. */
+        printf("\nWrong choice. Please enter a number.");
+        clear_input();
+        goto menu;
+    }
 
     switch(choice)
     {
@@ -57,47 +74,65 @@ menu:
     }
 }
 
+/* Deque is full when rear is just behind front in the circle. */
+int deque_full()
+{
+    return (front == 1 && rear == MAX) || (front == rear + 1);
+}
+
 void r_insert()
 {
     int value;
 
-    /* Step 2: Right insertion needs free space after rear. */
-    if(rear >= MAX)
+    /* Step 2: Right insertion is possible unless deque is truly full.
+       Process: rear moves one step right, wrapping from MAX back
+       to 1, so free space on the left side is reused. */
+    if(deque_full())
     {
-        printf("\nDeque overflow at right side.\n");
+        printf("\nDeque overflow. Deque is full.\n");
         return;
     }
 
     printf("Enter value to insert at right: ");
     scanf("%d", &value);
 
-    rear++;
-    d_queue[rear] = value;
-
     if(front == 0)
+    {
         front = 1;
+        rear = 1;
+    }
+    else if(rear == MAX)
+        rear = 1;
+    else
+        rear++;
+
+    d_queue[rear] = value;
 }
 
 void l_insert()
 {
     int value;
 
-    /* Step 3: Left insertion needs free position before front. */
-    if(front == 1)
+    /* Step 3: Left insertion is possible unless deque is truly full.
+       Process: front moves one step left, wrapping from 1 back
+       to MAX. First element starts at position 1, so inserting
+       from the other side afterwards always works until full. */
+    if(deque_full())
     {
-        printf("\nDeque overflow at left side.\n");
+        printf("\nDeque overflow. Deque is full.\n");
         return;
     }
 
     printf("Enter value to insert at left: ");
     scanf("%d", &value);
 
-    /* Step 4: If empty, start from last slot so left insertion is valid. */
     if(front == 0)
     {
-        front = MAX;
-        rear = MAX;
+        front = 1;
+        rear = 1;
     }
+    else if(front == 1)
+        front = MAX;
     else
         front--;
 
@@ -119,11 +154,15 @@ void l_delet()
     d_queue[front] = 0;
     printf("\n%d deleted from left.\n", value);
 
+    /* Process: front moves right with wrap-around; deleting the
+       last element resets both pointers to empty state. */
     if(front == rear)
     {
         front = 0;
         rear = 0;
     }
+    else if(front == MAX)
+        front = 1;
     else
         front++;
 }
@@ -143,11 +182,14 @@ void r_delet()
     d_queue[rear] = 0;
     printf("\n%d deleted from right.\n", value);
 
+    /* Process: rear moves left with wrap-around from 1 to MAX. */
     if(front == rear)
     {
         front = 0;
         rear = 0;
     }
+    else if(rear == 1)
+        rear = MAX;
     else
         rear--;
 }
@@ -156,7 +198,8 @@ void disp()
 {
     int i;
 
-    /* Step 7: Display the logical deque from front to rear. */
+    /* Step 7: Display from front to rear following wrap-around,
+       because elements may continue from MAX back to position 1. */
     if(front == 0)
     {
         printf("Deque is empty.\n");
@@ -164,7 +207,28 @@ void disp()
     }
 
     printf("Deque contains: ");
-    for(i = front; i <= rear; i++)
+    i = front;
+    while(1)
+    {
         printf("%d ", d_queue[i]);
+        if(i == rear)
+            break;
+        if(i == MAX)
+            i = 1;
+        else
+            i++;
+    }
     printf("\n");
+}
+
+/* Clear leftover characters (like a typed letter) from input.
+   Why: If scanf("%d") fails on a letter, that letter stays in the
+   input buffer and the menu would loop forever. Reading till end
+   of line removes it so the next choice can be typed normally.
+   This getchar loop works in Turbo C also. */
+void clear_input()
+{
+    int ch;
+    while((ch = getchar()) != '\n' && ch != EOF)
+        ;
 }

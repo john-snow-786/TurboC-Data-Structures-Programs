@@ -1,7 +1,14 @@
 /* Program 17: Doubly Linked List Operations - Turbo C compatible */
+/*
+   Purpose: Menu program for doubly linked list operations.
+   Each node points to BOTH previous and next node, so the list
+   can be traversed forward and backward.
+*/
 #include<stdio.h>
 #include<conio.h>
 #include<stdlib.h>
+
+void clear_input();
 
 struct dlist
 {
@@ -24,7 +31,7 @@ void mdelete();
 
 void main()
 {
-    int n;
+    int n, scan_result;
     clrscr();
 
     /* Step 1: Allocate first node.
@@ -55,7 +62,16 @@ menu:
     printf("\n6. Delete desired position");
     printf("\n7. Exit");
     printf("\nEnter your choice: ");
-    scanf("%d", &n);
+    scan_result = scanf("%d", &n);
+    if(scan_result == EOF)
+        exit(0);
+    if(scan_result != 1)
+    {
+        /* Letter typed instead of number: clear it and show menu again. */
+        printf("\nWrong choice. Please enter a number.");
+        clear_input();
+        goto menu;
+    }
 
     switch(n)
     {
@@ -268,6 +284,9 @@ void deinsert()
     scanf("%d", &new1->info);
 
     /* Step 10: Connect new node in both directions. */
+    /* Process: Four-link update for middle insertion - new node
+       links forward to ptr and back to ptr's previous node;
+       then both neighbours are linked back to the new node. */
     new1->next = ptr;
     new1->prev = ptr->prev;
     ptr->prev->next = new1;
@@ -372,4 +391,16 @@ void mdelete()
     ptr->next->prev = ptr->prev;
     printf("\nDeleted node is %d\n", ptr->info);
     free(ptr);
+}
+
+/* Clear leftover characters (like a typed letter) from input.
+   Why: If scanf("%d") fails on a letter, that letter stays in the
+   input buffer and the menu would loop forever. Reading till end
+   of line removes it so the next choice can be typed normally.
+   This getchar loop works in Turbo C also. */
+void clear_input()
+{
+    int ch;
+    while((ch = getchar()) != '\n' && ch != EOF)
+        ;
 }

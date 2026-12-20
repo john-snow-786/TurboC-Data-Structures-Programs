@@ -1,7 +1,14 @@
 /* Program 16: Singly Linked List Operations - Turbo C compatible */
+/*
+   Purpose: Menu program for singly linked list operations -
+   create, insert (first/last/desired position) and delete
+   (first/last/desired position). Each node points to the next node.
+*/
 #include<stdio.h>
 #include<conio.h>
 #include<stdlib.h>
+
+void clear_input();
 
 struct linklist
 {
@@ -22,7 +29,7 @@ void m_delet();
 
 void main()
 {
-    int n;
+    int n, scan_result;
     clrscr();
 
     /* Step 1: Create the first node.
@@ -50,7 +57,16 @@ menu:
     printf("\n6. Delete desired position");
     printf("\n7. Exit");
     printf("\nEnter your choice: ");
-    scanf("%d", &n);
+    scan_result = scanf("%d", &n);
+    if(scan_result == EOF)
+        exit(0);
+    if(scan_result != 1)
+    {
+        /* Letter typed instead of number: clear it and show menu again. */
+        printf("\nWrong choice. Please enter a number.");
+        clear_input();
+        goto menu;
+    }
 
     switch(n)
     {
@@ -154,6 +170,9 @@ void f_insert()
     printf("Enter data: ");
     scanf("%d", &new1->info);
 
+    /* Process: Pointer update for first insertion - new node first
+       points to the old first node, only then start is moved to
+       the new node. Reverse order would lose the whole list. */
     new1->next = start;
     start = new1;
 }
@@ -239,6 +258,9 @@ void m_insert()
         return;
     }
 
+    /* Process: Middle insertion pointer update - new node is first
+       linked to the following node (ptr), then previous node is
+       linked to new node, so no part of the list is lost. */
     new1->next = ptr;
     prev->next = new1;
 }
@@ -341,7 +363,21 @@ void m_delet()
         return;
     }
 
+    /* Process: Middle deletion - previous node jumps over the
+       deleted node and points directly to its next node. */
     prev->next = ptr->next;
     printf("\nDeleted node is %d\n", ptr->info);
     free(ptr);
+}
+
+/* Clear leftover characters (like a typed letter) from input.
+   Why: If scanf("%d") fails on a letter, that letter stays in the
+   input buffer and the menu would loop forever. Reading till end
+   of line removes it so the next choice can be typed normally.
+   This getchar loop works in Turbo C also. */
+void clear_input()
+{
+    int ch;
+    while((ch = getchar()) != '\n' && ch != EOF)
+        ;
 }

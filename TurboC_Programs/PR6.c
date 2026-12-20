@@ -1,4 +1,9 @@
 /* Program 6: Insertion Sort - Turbo C compatible */
+/*
+   Purpose: Sort numbers in ascending order by insertion sort,
+   like arranging playing cards: take one value and insert it at
+   its correct place in the already sorted part.
+*/
 #include<stdio.h>
 #include<conio.h>
 
@@ -51,6 +56,9 @@ void insertion_sort(int k[], int n)
 
         /* Step 6: Shift larger values one position to the right.
            Why: This creates the correct place for temp. */
+        /* Process: Shifting - bigger values slide one place right
+           to open an empty slot where temp belongs. Shifting is
+           used instead of swapping, so only one final write is needed. */
         while(j >= 1 && temp < k[j])
         {
             k[j + 1] = k[j];

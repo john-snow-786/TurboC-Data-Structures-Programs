@@ -1,7 +1,15 @@
 /* Program 20: Graph Traversal using BFS and DFS - Turbo C compatible */
+/*
+   Purpose: Traverse a graph using BFS (Breadth First Search,
+   level by level using a queue) and DFS (Depth First Search,
+   deep path first using recursion). Graph is stored as an
+   adjacency matrix.
+*/
 #include<stdio.h>
 #include<conio.h>
 #include<stdlib.h>
+
+void clear_input();
 
 #define MAX 10
 
@@ -48,6 +56,10 @@ void BFS(int start, int n)
         current = queue[front];
         printf("%d ", current);
 
+        /* Process: BFS neighbour scan - every unvisited neighbour of
+           the current vertex is marked visited AT ONCE and queued.
+           Marking early prevents the same vertex entering queue twice.
+           Queue order gives level-by-level traversal. */
         for(i = 1; i <= n; i++)
         {
             if(adj[current][i] == 1 && visited[i] == 0)
@@ -70,6 +82,9 @@ void dfsdetail(int v, int n)
     printf("%d ", v);
 
     /* Step 11: Recursively visit each unvisited adjacent vertex. */
+    /* Process: DFS recursion - go deep into the first unvisited
+       neighbour immediately; when a vertex has no unvisited
+       neighbour, recursion backtracks to try the next branch. */
     for(i = 1; i <= n; i++)
     {
         if(adj[v][i] == 1 && visited[i] == 0)
@@ -92,7 +107,7 @@ void DFS(int start, int n)
 
 void main()
 {
-    int n, e, u, v, choice, start;
+    int n, e, u, v, choice, start, scan_result;
     int i, j;
     clrscr();
 
@@ -146,7 +161,17 @@ void main()
         printf("\n2. DFS");
         printf("\n3. Exit");
         printf("\nEnter your choice: ");
-        scanf("%d", &choice);
+        scan_result = scanf("%d", &choice);
+        if(scan_result == EOF)
+            break;
+        if(scan_result != 1)
+        {
+            /* Letter typed instead of number: clear it and ask again. */
+            printf("\nWrong choice. Please enter a number.\n");
+            clear_input();
+            choice = 0;
+            continue;
+        }
 
         if(choice == 1 || choice == 2)
         {
@@ -170,4 +195,16 @@ void main()
     while(choice != 3);
 
     getch();
+}
+
+/* Clear leftover characters (like a typed letter) from input.
+   Why: If scanf("%d") fails on a letter, that letter stays in the
+   input buffer and the menu would loop forever. Reading till end
+   of line removes it so the next choice can be typed normally.
+   This getchar loop works in Turbo C also. */
+void clear_input()
+{
+    int ch;
+    while((ch = getchar()) != '\n' && ch != EOF)
+        ;
 }

@@ -1,4 +1,8 @@
 /* Program 1: Linear Search - Turbo C compatible */
+/*
+   Purpose: Search a value in an array one by one (linear search).
+   The list need not be sorted; first matching position is reported.
+*/
 #include<stdio.h>
 #include<conio.h>
 
@@ -48,6 +52,8 @@ void l_search(int k[], int n, int x)
 
     /* Step 5: Check every element from first to last.
        Why: Linear search works sequentially and does not require sorting. */
+    /* Process: Sequential scan - compare x with k[1], k[2], ...
+       one after another until a match is found or list ends. */
     for(loc = 1; loc <= n; loc++)
     {
         if(k[loc] == x)

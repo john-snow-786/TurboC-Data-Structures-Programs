@@ -1,4 +1,8 @@
 /* Program 12: Postfix Expression Evaluation - Turbo C compatible */
+/*
+   Purpose: Evaluate (find the answer of) a postfix expression
+   like 23+5* using a stack. Operands are single digits 0 to 9.
+*/
 #include<stdio.h>
 #include<conio.h>
 #include<math.h>
@@ -21,7 +25,9 @@ void main()
     /* Step 1: Read postfix expression without spaces.
        Why: This version evaluates single-digit operands like 23+ or 82/. */
     printf("Enter postfix expression: ");
-    scanf("%s", postfix);
+    /* Width 49 is given so scanf cannot write beyond the
+       postfix[MAX] array (MAX is 50, last place is for '\0'). */
+    scanf("%49s", postfix);
 
     /* Step 2: Scan every symbol in postfix expression. */
     for(i = 0; postfix[i] != '\0'; i++)
@@ -42,6 +48,9 @@ void main()
                 return;
             }
 
+            /* Process: Operand order - first popped value 'a' is the
+               RIGHT operand and second popped 'b' is the LEFT operand,
+               so subtraction/division must be calculated as b-a, b/a. */
             a = pop();
             b = pop();
 

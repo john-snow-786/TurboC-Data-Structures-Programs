@@ -1,4 +1,9 @@
 /* Program 4: Quick Sort (Partition Exchange Sort) - Turbo C compatible */
+/*
+   Purpose: Sort numbers in ascending order by quick sort.
+   A key (pivot) value partitions the list into smaller and larger parts,
+   then both parts are sorted recursively.
+*/
 #include<stdio.h>
 #include<conio.h>
 
@@ -51,6 +56,10 @@ void quick_sort(int k[], int lb, int ub)
         key = k[lb];
 
         /* Step 6: Partition around the key value. */
+        /* Process: Partitioning - i moves right over values smaller
+           than key, j moves left over values greater than key.
+           When both stop, those two values are on the wrong side,
+           so they are swapped. This continues until i and j cross. */
         while(flag == 1)
         {
             i = i + 1;

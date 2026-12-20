@@ -1,7 +1,14 @@
 /* Program 18: Sorted Singly Linked List - Turbo C compatible */
+/*
+   Purpose: Insert items into a singly linked list always in
+   sorted (ascending) order, so the list stays sorted after
+   every insertion without a separate sorting step.
+*/
 #include<stdio.h>
 #include<conio.h>
 #include<stdlib.h>
+
+void clear_input();
 
 struct list
 {
@@ -16,7 +23,7 @@ void display(struct list *);
 
 void main()
 {
-    int choice;
+    int choice, scan_result;
     clrscr();
     start = NULL;
 
@@ -26,7 +33,16 @@ menu:
     printf("\n1. Insert item in sorted order");
     printf("\n2. Exit");
     printf("\nEnter your choice: ");
-    scanf("%d", &choice);
+    scan_result = scanf("%d", &choice);
+    if(scan_result == EOF)
+        exit(0);
+    if(scan_result != 1)
+    {
+        /* Letter typed instead of number: clear it and show menu again. */
+        printf("\nWrong choice. Please enter a number.");
+        clear_input();
+        goto menu;
+    }
 
     switch(choice)
     {
@@ -79,6 +95,9 @@ void sorted()
     save = start;
     ptr = start->next;
 
+    /* Process: Sorted position search - save trails one node behind
+       ptr. The first node bigger than item marks the insertion
+       point; new node is linked between save and ptr. */
     while(ptr != NULL)
     {
         if(item < ptr->info)
@@ -106,4 +125,16 @@ void display(struct list *p)
         printf("%d ", p->info);
         p = p->next;
     }
+}
+
+/* Clear leftover characters (like a typed letter) from input.
+   Why: If scanf("%d") fails on a letter, that letter stays in the
+   input buffer and the menu would loop forever. Reading till end
+   of line removes it so the next choice can be typed normally.
+   This getchar loop works in Turbo C also. */
+void clear_input()
+{
+    int ch;
+    while((ch = getchar()) != '\n' && ch != EOF)
+        ;
 }

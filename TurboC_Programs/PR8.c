@@ -1,4 +1,9 @@
 /* Program 8: Merge Sort - Turbo C compatible */
+/*
+   Purpose: Sort numbers in ascending order by merge sort.
+   The list is divided into halves again and again, then the sorted
+   halves are merged back together.
+*/
 #include<stdio.h>
 #include<conio.h>
 
@@ -20,6 +25,10 @@ void merge(int low, int mid, int high)
 
     /* Step 4: Compare both sorted halves.
        Why: The smaller current value is copied first into temporary array. */
+    /* Process: Merging - l1 and l2 point into the two sorted halves.
+       Whichever pointed value is smaller is copied next into b[].
+       Because both halves are already sorted, the merged result
+       also comes out sorted. */
     while(l1 <= mid && l2 <= high)
     {
         if(a[l1] <= a[l2])
@@ -64,6 +73,9 @@ void mergesort(int low, int high)
     if(low < high)
     {
         mid = (low + high) / 2;
+        /* Process: Divide and conquer - sort left half, sort right
+           half, then merge. Recursion stops at single elements,
+           which are sorted by themselves. */
         mergesort(low, mid);
         mergesort(mid + 1, high);
         merge(low, mid, high);
